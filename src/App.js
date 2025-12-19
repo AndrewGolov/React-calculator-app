@@ -1,25 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import style from './App.module.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+	const [action, setAction] = useState(null);
+	const [operand, setOperand] = useState(null);
+	const numBtnArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+	const actionBtnArr = ['C', '+', '-', '='];
+
+	return (
+		<div className={style.app}>
+			<div className={style.display}>10 + 5 - 2</div>
+			<div>
+				{actionBtnArr.map((actionBtnEl) => (
+					<button className={style['btn__action']}>{actionBtnEl}</button>
+				))}
+			</div>
+			<div className={style['App__number-box']}>
+				{numBtnArr.map((numberBtnEl) => (
+					<button className={style['btn__number']}>{numberBtnEl}</button>
+				))}
+			</div>
+		</div>
+	);
 }
-
-export default App;
