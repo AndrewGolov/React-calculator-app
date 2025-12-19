@@ -1,70 +1,35 @@
-# Getting Started with Create React App
+Разработайте приложение «Калькулятор». Описание приложения:
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Реализуйте 2 операции: сложение и вычитание;
+Всё приложение разместите в одном компоненте;
+Стилизуйте приложение с помощью CSS-модулей, дизайн на ваше усмотрение;
+Данные для кнопок калькулятора от 0 до 9 нужно хранить в массиве и выводить в разметку из него;
+Калькулятор должен работать только с целыми числами;
+На дисплее должно отображаться то, что набирается кнопками;
+Помимо цифр должны быть ещё 4 кнопки:
+“+” — сложение
+“-” — вычитание
+“=” — получить результат
+“С” — сброс
 
-## Available Scripts
+После нажатия кнопки “=” данные на дисплее должны стать другого цвета, показывая, что это результат. Если продолжить операцию, т. е. нажать “+” или “-”, цвет должен вернуться к исходному.
+Усложнение задания. В созданном приложении «Калькулятор» данные всех кнопок калькулятора хранить в массиве и выводить из него в разметку.
 
-In the project directory, you can run:
+Дополнительные пояснения
 
-### `npm start`
+1. Подготовьте стартовый React-проект. В качестве стартового проекта используйте шаблон приложения, который мы подготовили в первом уроке (с настроенными ESLint, Prettier и EditorConfig).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+2. Подготовьте верстку. Реализуйте в одном компоненте App всю верстку калькулятора (кнопки чисел, кнопки операций, дисплей). Для стилизации используйте файл App.module.css (стили можно использовать любые).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+3. Создайте состояния. Используйте хук useState() для добавления новых состояний. Создайте строковые состояния для первого операнда (operand1), оператора (operator), второго операнда (operand2). Таким образом, на дисплей будет выводиться строка: operand1 + operator + operand2
+   Результатом после подставления значений может быть '1+2', '2+3' и так далее.
 
-### `npm test`
+4. Вывод цифр. Создайте массив NUMS (без useState()), где каждый элемент — строка с определенной цифрой ('0', '1', '2' и так до '9'.). Для вывода возьмите кнопку калькулятора из верстки и используйте её в методе map() для массива NUMS. Динамически подставляйте значения элементов массива (цифры) в названия кнопок.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+5. Добавьте обработчики кликов на кнопки цифр. Для кнопки, выводящей цифру, добавьте обработчик события клика, который будет устанавливать новое значение для operand1: берем старое значение operand1 и конкатинируем (приписываем справа) к нему цифру с нажатой кнопки. Таким образом, если мы последовательно нажмем на кнопки 1, 2 и 3, то в operand1 будет содержаться сначала '', потом '1', затем '12' и в итоге '123'.
 
-### `npm run build`
+6. Добавьте обработчики кликов на кнопки операций. При клике на различные кнопки операций должны происходить определенные действия:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+“C” — устанавливает для operand1, operand2 и operator начальные пустые состояния.
+“+” — устанавливает для operator значение '+'.
+“-” — устанавливает для operator значение '-'.

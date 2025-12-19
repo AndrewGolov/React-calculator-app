@@ -1,0 +1,23 @@
+/*==================== Дополнительная установка библиотеки для поддержания создания проекта ====================*/
+// npm install --no-audit --save @testing-library/jest-dom@^5.14.1 @testing-library/react@^13.0.0 @testing-library/user-event@^13.2.1 web-vitals@^2.1.0 --legacy-peer-deps
+// npx create-react-app NAME_PROJECT  	создаем REACT приложение 
+
+
+//1. Инициализируем новый проект git init
+//2. Создаем файл .editorconfig
+//3. переходим на сайт editor config копируем все настройки и будем их редактировать
+//4. npm i eslint-config-prettier eslint-plugin-prettier prettier устанавливаем притер и плагины
+//5. в package.json в "esLintConfig" {"extends":["prettier"], "plugins":["prettier"]}  добавляем в конфиг и добавляем плагин
+//6. Чтобы настроить prettier нужно в корне создать его конфигуратор .prettierrc.json
+// Настройки на сайте Prettier
+//7. Используем объект для настройки {...}
+//8. форматирование всего кода ALT+SHIFT+F
+//9. можно удалить лишнее, оправки аналитики, тестовые модули
+
+/*==================== VITE + REACT ====================*/
+//1. Установка Vite 	npm create vite@latest 
+//2. Устанавливаем имя Vite проекта
+//3. Выбираем фреймворк на данный момент React
+//4. Выбираем язык подключения 	JavaScript + SWC
+
+ 
