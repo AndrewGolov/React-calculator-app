@@ -7,15 +7,18 @@ export default function App() {
 	const [operand2, setOperand2] = useState('');
 	const numBtnArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 	const actionBtnArr = ['C', '+', '-', '='];
+	const [result, setResult] = useState(false);
 
 	const clickAction = (action) => {
 		if (action === 'C') {
 			setOperand1('');
 			setOperand2('');
 			setOperator('');
+			setResult(false);
 			return;
 		} else if (action === '+' || action === '-') {
 			setOperator(action);
+			setResult(false);
 		}
 		if (action === '=') {
 			if (operator === '+' && operand1 && operand2) {
@@ -26,6 +29,7 @@ export default function App() {
 				setOperand2('');
 			}
 			setOperator('');
+			setResult(true);
 		}
 	};
 
@@ -46,29 +50,40 @@ export default function App() {
 			}
 		}
 	};
-
+	console.log(result);
 	return (
-		<div className={style.app}>
-			<div className={style.display}>
-				{operand1}
-				{operand1 ? operator : ''}
-				{operand2}
-			</div>
+		<wrapper className={style.wrapper}>
+			<div className={style.app}>
+				<h2 style={{ display: 'inline-block', alignSelf: 'flex-start' }}>CASIO</h2>
+				<div className={result ? `${style.display} ${style.result}` : style.display}>
+					{operand1}
+					{operand1 ? operator : ''}
+					{operand2}
+				</div>
 
-			<div>
-				{actionBtnArr.map((actionBtnEl) => (
-					<button className={style['btn__action']} key={actionBtnEl} onClick={() => clickAction(actionBtnEl)}>
-						{actionBtnEl}
-					</button>
-				))}
+				<div>
+					{actionBtnArr.map((actionBtnEl) => (
+						<button
+							className={style['btn__action']}
+							key={actionBtnEl}
+							onClick={() => clickAction(actionBtnEl)}
+						>
+							{actionBtnEl}
+						</button>
+					))}
+				</div>
+				<div className={style['App__number-box']}>
+					{numBtnArr.map((numberBtnEl) => (
+						<button
+							className={style['btn__number']}
+							key={numberBtnEl}
+							onClick={() => clickNumber(numberBtnEl)}
+						>
+							{numberBtnEl}
+						</button>
+					))}
+				</div>
 			</div>
-			<div className={style['App__number-box']}>
-				{numBtnArr.map((numberBtnEl) => (
-					<button className={style['btn__number']} key={numberBtnEl} onClick={() => clickNumber(numberBtnEl)}>
-						{numberBtnEl}
-					</button>
-				))}
-			</div>
-		</div>
+		</wrapper>
 	);
 }
