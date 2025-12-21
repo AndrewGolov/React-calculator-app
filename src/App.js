@@ -57,7 +57,7 @@ export default function App() {
 				<h2 style={{ display: 'inline-block', alignSelf: 'flex-start' }}>CASIO</h2>
 				<div className={result ? `${style.display} ${style.result}` : style.display}>
 					{operand1}
-					{operand1 ? operator : ''}
+					{operand1 ? operator : '0'}
 					{operand2}
 				</div>
 
